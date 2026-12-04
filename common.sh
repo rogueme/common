@@ -33,7 +33,7 @@ COOLSNOWWOLF)
   variable SOURCE_OWNER="Lean"
   variable LUCI_EDITION="23.05"
   variable DISTRIB_SOURCECODE="lede"
-  variable GENE_PATH="${HOME_PATH}/package/base-files/luci2/bin/config_generate"
+  variable GENE_PATH="${HOME_PATH}/package/base-files/files/bin/config_generate"
 ;;
 LIENOL)
   variable REPO_URL="https://github.com/Lienol/openwrt"
@@ -78,10 +78,13 @@ MT798X)
     variable LUCI_EDITION="$(echo "${REPO_BRANCH}" |sed 's/openwrt-//g')"
     variable GENE_PATH="${HOME_PATH}/package/base-files/files/bin/config_generate"
   else
-    variable REPO_URL="https://github.com/padavanonly/immortalwrt-mt798x-24.10"
+    variable REPO_URL="https://github.com/padavanonly/immortalwrt-mt798x-6.6"
     variable SOURCE="Mt798x"
     variable SOURCE_OWNER="padavanonly"
-    if [[ "${REPO_BRANCH}" == "2410" ]]; then
+    if [[ "${REPO_BRANCH}" == "openwrt-24.10-6.6" ]]; then
+      variable LUCI_EDITION="24.10"
+    elif [[ "${REPO_BRANCH}" == "2410" ]]; then
+      variable REPO_BRANCH="openwrt-24.10-6.6"
       variable LUCI_EDITION="24.10"
     else
       variable LUCI_EDITION="$(echo "${REPO_BRANCH}" |sed 's/openwrt-//g')"
@@ -329,6 +332,7 @@ if [[ "${REPO_BRANCH}" == *"24.10"* ]]; then
   gitsvn https://github.com/coolsnowwolf/lede/tree/master/package/libs/ustream-ssl ${HOME_PATH}/package/libs/ustream-ssl
   gitsvn https://github.com/coolsnowwolf/lede/tree/master/package/libs/uclient ${HOME_PATH}/package/libs/uclient
   rm -fr ${HOME_PATH}/feeds/packages/utils/owut
+  gitsvn https://github.com/openwrt/packages/tree/master/lang/rust ${HOME_PATH}/feeds/packages/lang/rust
 fi
 if [[ "${REPO_BRANCH}" == *"21.02"* ]]; then
   gitsvn https://github.com/coolsnowwolf/packages/tree/152022403f0ab2a85063ae1cd9687bd5240fe9b7/net/dnsproxy ${HOME_PATH}/feeds/packages/net/dnsproxy
@@ -348,9 +352,6 @@ fi
 if [[ "${REPO_BRANCH}" == *"21.02"* ]] || [[ "${REPO_BRANCH}" == *"18.06"* ]] || [[ "${REPO_BRANCH}" == *"23.05"* ]]; then
   gitsvn https://github.com/coolsnowwolf/packages/tree/152022403f0ab2a85063ae1cd9687bd5240fe9b7/net/dnsproxy ${HOME_PATH}/feeds/packages/net/dnsproxy
   gitsvn https://github.com/coolsnowwolf/lede/tree/326599e3d08d7fe1dc084e1c87581cdf5a8e41a6/package/libs/libjson-c ${HOME_PATH}/package/libs/libjson-c
-fi
-if [[ "${REPO_BRANCH}" == "master" ]]; then
-  gitsvn https://github.com/openwrt/packages/tree/openwrt-24.10/lang/rust ${HOME_PATH}/feeds/packages/lang/rust
 fi
 }
 
